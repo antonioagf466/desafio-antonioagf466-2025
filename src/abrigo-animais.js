@@ -96,35 +96,30 @@ class AbrigoAnimais {
 
       // regra dos gatos
 
-      if (pessoa1Pode && animal.tipo === 'gato') {
-        for (const outroAnimal of animaisParaPessoa1) {
-          const outroAnimalObj = animaisMap[outroAnimal];
-          if (outroAnimalObj.tipo === 'gato') {
-            const temBrinquedosComuns = brinquedosAnimal.some(brinquedo => 
-              outroAnimalObj.brinquedos.includes(brinquedo)
-            );
-            if (temBrinquedosComuns) {
-              pessoa1Pode = false;
-              break;
-            }
-          }
-        }
-      }
-      
-      if (pessoa2Pode && animal.tipo === 'gato') {
-        for (const outroAnimal of animaisParaPessoa2) {
-          const outroAnimalObj = animaisMap[outroAnimal];
-          if (outroAnimalObj.tipo === 'gato') {
-            const temBrinquedosComuns = brinquedosAnimal.some(brinquedo => 
-              outroAnimalObj.brinquedos.includes(brinquedo)
-            );
-            if (temBrinquedosComuns) {
-              pessoa2Pode = false;
-              break;
-            }
-          }
-        }
-      }
+const temGatoComBrinquedosComuns = (animal, animaisExistentes) => {  
+  for (const outroAnimal of animaisExistentes) {  
+    const outroAnimalObj = animaisMap[outroAnimal];  
+    if (outroAnimalObj.tipo === 'gato') {  
+      const temBrinquedosComuns = animal.brinquedos.some(brinquedo =>   
+        outroAnimalObj.brinquedos.includes(brinquedo)  
+      );  
+      if (temBrinquedosComuns) {  
+        return true; 
+      }  
+    }  
+  }  
+  return false;  
+};
+if (pessoa1Pode && animal.tipo === 'gato') {  
+  if (temGatoComBrinquedosComuns(animal, animaisParaPessoa1)) {  
+    pessoa1Pode = false;  
+  }  
+}
+if (pessoa2Pode && animal.tipo === 'gato') {  
+  if (temGatoComBrinquedosComuns(animal, animaisParaPessoa2)) {  
+    pessoa2Pode = false;  
+  }  
+}
 
       // regra de quem fica com o animal
 
